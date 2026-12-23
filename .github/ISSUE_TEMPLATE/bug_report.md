@@ -6,7 +6,7 @@ labels: bug
 ---
 
 **Phone and Android version:**
-**FSS Mobile version:**
+**FSS3 Mobile version:**
 
 **Steps to reproduce**
 1.
@@ -17,5 +17,5 @@ labels: bug
 
 **What happened** (error message, if any)
 
-Please never include passwords, private keys, exported key files or real encrypted messages.
-For security vulnerabilities, do not open an issue: use the Security tab → "Report a vulnerability".
+Please never include real passwords, private messages or personal files.
+For a security problem, do not open an issue. Use the Security tab and choose "Report a vulnerability".
