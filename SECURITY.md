@@ -7,7 +7,7 @@ Only the latest release receives security fixes.
 | Version | Supported |
 |---|---|
 | 0.5.4 | Yes |
-| Earlier versions | No. They were test builds and were never published. |
+| FSS Mobile 0.5.3 | No. It is a different app, for File Secure Suite 2. |
 
 ## Report a vulnerability
 

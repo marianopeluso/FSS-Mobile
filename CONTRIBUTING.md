@@ -4,7 +4,7 @@ Reports, ideas and pull requests are welcome. For a security problem, follow [SE
 
 ## Tell us about your phone
 
-The app has been tested on few phones, so this is the most useful contribution. Open an [issue](https://github.com/marianopeluso/FSS3-Mobile/issues) with:
+The app has been tested on few phones, so this is the most useful contribution. Open a [device report](https://github.com/marianopeluso/FSS3-Mobile/issues/new/choose) with:
 
 - phone model and Android version
 - app version

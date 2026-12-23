@@ -14,7 +14,7 @@ There are no accounts, no servers, no telemetry and no Internet permission.
 
 ## Before you use it
 
-- **This is a preliminary release.** It has been tested on few phones. If you install it, please [tell us your phone model and how it went](https://github.com/marianopeluso/FSS3-Mobile/issues).
+- **This is a preliminary release.** It has been tested on few phones. If you install it, please [tell us your phone model and how it went](https://github.com/marianopeluso/FSS3-Mobile/issues/new/choose).
 - **It has not had a formal independent security audit.** See [SECURITY.md](SECURITY.md#review-status).
 - **There is no password recovery.** If you lose the password, nobody can recover the data.
 
@@ -29,15 +29,21 @@ There are no accounts, no servers, no telemetry and no Internet permission.
 - **Clipboard cleared.** Decrypted text that you copy is removed from the clipboard after 15 seconds.
 - **No Google services needed.**
 
-## Which app do I need?
+## FSS Mobile and FSS3 Mobile
 
-| | FSS3 Mobile | [FSS Mobile](https://github.com/marianopeluso/FSS-Mobile) |
+This repository was called FSS-Mobile and contained **FSS Mobile**, the companion of File Secure Suite 2. It now contains **FSS3 Mobile**, a new app for File Secure Suite 3.
+
+| | FSS3 Mobile | FSS Mobile |
 |---|---|---|
+| Version | 0.5.4 and later | [0.5.3](https://github.com/marianopeluso/FSS3-Mobile/releases/tag/v0.5.3) |
 | Works with | File Secure Suite 3 | File Secure Suite 2 |
 | Format | FSS3 | FSS2 |
 | Encrypts with | a password | RSA keys |
+| Updates | Yes | No |
 
-They are two separate apps. You can install both, and one does not replace the other.
+- They are two separate apps. FSS3 Mobile does not update or replace FSS Mobile, and you can install both.
+- FSS3 Mobile cannot open content created with FSS Mobile. File Secure Suite 3 on the desktop can, with your RSA private key.
+- **Before you uninstall FSS Mobile, export your private key and back up your contacts.** Uninstalling deletes them permanently.
 
 ## Install
 
