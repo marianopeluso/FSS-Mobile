@@ -8,7 +8,7 @@ labels: device-report
 **Phone:** brand and model
 **Android version:**
 **Google services:** yes / no
-**FSS Mobile version:** (shown under the app name)
+**FSS3 Mobile version:** (shown under the app name)
 
 **What I tried** (tick what applies and add notes)
 
