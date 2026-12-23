@@ -14,7 +14,7 @@ There are no accounts, no servers, no telemetry and no Internet permission.
 
 ## Before you use it
 
-- **This is a preliminary release.** It has been tested on few phones. If you install it, please [tell us your phone model and how it went](https://github.com/marianopeluso/FSS3-Mobile/issues/new/choose).
+- **This is a preliminary release.** It has been tested on few phones. If you install it, please [tell us your phone model and how it went](https://github.com/marianopeluso/FSS-Mobile/issues/new/choose).
 - **It has not had a formal independent security audit.** See [SECURITY.md](SECURITY.md#review-status).
 - **There is no password recovery.** If you lose the password, nobody can recover the data.
 
@@ -31,11 +31,11 @@ There are no accounts, no servers, no telemetry and no Internet permission.
 
 ## FSS Mobile and FSS3 Mobile
 
-This repository was called FSS-Mobile and contained **FSS Mobile**, the companion of File Secure Suite 2. It now contains **FSS3 Mobile**, a new app for File Secure Suite 3.
+This repository first contained **FSS Mobile**, the companion of File Secure Suite 2. It now contains **FSS3 Mobile**, a new app for File Secure Suite 3.
 
 | | FSS3 Mobile | FSS Mobile |
 |---|---|---|
-| Version | 0.5.4 and later | [0.5.3](https://github.com/marianopeluso/FSS3-Mobile/releases/tag/v0.5.3) |
+| Version | 0.5.4 and later | [0.5.3](https://github.com/marianopeluso/FSS-Mobile/releases/tag/v0.5.3) |
 | Works with | File Secure Suite 3 | File Secure Suite 2 |
 | Format | FSS3 | FSS2 |
 | Encrypts with | a password | RSA keys |
@@ -49,7 +49,7 @@ This repository was called FSS-Mobile and contained **FSS Mobile**, the companio
 
 Android 8.0 or later is required.
 
-1. Download `FSS3_Mobile_0.5.4.apk` from the [Releases](https://github.com/marianopeluso/FSS3-Mobile/releases) page.
+1. Download `FSS3_Mobile_0.5.4.apk` from the [Releases](https://github.com/marianopeluso/FSS-Mobile/releases) page.
 2. Verify the download as described below.
 3. Open the APK on the phone. Android asks you to allow the installation from your browser or file manager.
 

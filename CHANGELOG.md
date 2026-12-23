@@ -21,4 +21,4 @@ FSS3 Mobile is a new app and does not update FSS Mobile. Its earlier versions we
 
 ## FSS Mobile [0.5.3] - 2026-10-14
 
-First public release of FSS Mobile, the companion of File Secure Suite 2, with RSA-4096 keys and the FSS2 format. It is no longer updated. The app is still available in the [0.5.3 release](https://github.com/marianopeluso/FSS3-Mobile/releases/tag/v0.5.3), and its source code is in the tag `v0.5.3`.
+First public release of FSS Mobile, the companion of File Secure Suite 2, with RSA-4096 keys and the FSS2 format. It is no longer updated. The app is still available in the [0.5.3 release](https://github.com/marianopeluso/FSS-Mobile/releases/tag/v0.5.3), and its source code is in the tag `v0.5.3`.
