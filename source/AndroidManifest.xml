@@ -1,17 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="org.filesecuresuite.mobilelite">
+    package="org.filesecuresuite.fss3mobile"
+    android:versionCode="27"
+    android:versionName="0.5.4">
 
-    <!-- USE_BIOMETRIC (install-time, no prompt): fingerprint/face/PIN entry on Android 11+.
-         CAMERA (asked only the first time the live QR scanner is opened): frames are analysed in
-         memory only, no photo is taken or stored. No Internet, no storage permission. -->
+    <!-- USE_BIOMETRIC: unlock the app with the phone's fingerprint or screen lock.
+         No Internet, no storage, no camera: the app never transmits anything and
+         reads/writes files only through the system file picker (SAF). -->
     <uses-permission android:name="android.permission.USE_BIOMETRIC" />
-    <uses-permission android:name="android.permission.CAMERA" />
-    <uses-feature android:name="android.hardware.camera" android:required="false" />
-    <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
 
     <application
-        android:label="FSS Mobile"
+        android:label="FSS3 Mobile"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher"
         android:allowBackup="false"
@@ -31,47 +30,40 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-            <intent-filter android:label="FSS Mobile">
-                <action android:name="android.intent.action.SEND" />
+
+            <!-- "Open with FSS3" for a .fss3 received in a chat or e-mail. Chat apps
+                 (WhatsApp, Telegram, Gmail...) label a file sent as a document in
+                 different ways, or lose its type: generic files and texts are accepted
+                 and FSS3 checks the content itself after opening it. Since 0.4.6 not
+                 every type: an .apk must always go to the Android package installer. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
-                <data android:mimeType="text/*" />
-                <data android:mimeType="image/*" />
-                <data android:mimeType="application/x-pem-file" />
-                <data android:mimeType="application/x-pem" />
-                <data android:mimeType="application/x-x509-ca-cert" />
-                <data android:mimeType="application/pkix-cert" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
                 <data android:mimeType="application/octet-stream" />
+                <data android:mimeType="application/x-fss3" />
+                <data android:mimeType="text/*" />
             </intent-filter>
-            <!-- "Open with" for files received as documents: encrypted .rsa packages and public keys (.pem).
-                 Chat and mail apps label a .pem in different ways (PEM, certificate or plain text), so all are
-                 listed. The app looks at the content, not at the label: an FSS container is decrypted, a public
-                 key opens "Add contact", anything else gets "Nothing to open". -->
-            <intent-filter android:label="FSS Mobile">
+            <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:scheme="content" />
-                <data android:mimeType="application/octet-stream" />
-                <data android:mimeType="application/x-pem-file" />
-                <data android:mimeType="application/x-pem" />
-                <data android:mimeType="application/pem-certificate-chain" />
-                <data android:mimeType="application/x-x509-ca-cert" />
-                <data android:mimeType="application/x-x509-user-cert" />
-                <data android:mimeType="application/pkix-cert" />
-                <data android:mimeType="text/plain" />
+                <data android:scheme="file" />
+                <data android:host="*" />
+                <data android:mimeType="*/*" />
+                <data android:pathPattern=".*\\.fss3" />
+                <data android:pathPattern=".*\\..*\\.fss3" />
+                <data android:pathPattern=".*\\..*\\..*\\.fss3" />
+            </intent-filter>
+            <!-- 0.3.8: "Share -> FSS3" from a chat: an encrypted text block
+                 (BEGIN/END FSS3 MESSAGE) or a .fss3 attachment. -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="*/*" />
             </intent-filter>
         </activity>
-
-        <activity
-            android:name=".ScanActivity"
-            android:exported="false"
-            android:screenOrientation="portrait"
-            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|uiMode|density|fontScale|locale|layoutDirection"
-            android:theme="@android:style/Theme.Material.NoActionBar.Fullscreen" />
-
-        <provider
-            android:name=".ShareProvider"
-            android:authorities="org.filesecuresuite.mobilelite.share"
-            android:exported="false"
-            android:grantUriPermissions="true" />
     </application>
 </manifest>

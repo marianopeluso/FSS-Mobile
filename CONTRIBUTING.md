@@ -1,67 +1,50 @@
-# Contributing to FSS Mobile
+# Contributing
 
-Thanks for your interest. This is a small, single-maintainer open-source project, so please bear with response times. Device reports, bug reports, ideas and pull requests are all welcome.
+Reports, ideas and pull requests are welcome. For a security problem, follow [SECURITY.md](SECURITY.md#report-a-vulnerability) and do not open a public issue.
 
-## The most useful contribution right now: device reports
+## Tell us about your phone
 
-FSS Mobile has been tested on only a few phones. If you install it, please open a **Device report** issue ([new issue](https://github.com/marianopeluso/FSS-Mobile/issues/new/choose)) with:
+The app has been tested on few phones, so this is the most useful contribution. Open an [issue](https://github.com/marianopeluso/FSS3-Mobile/issues) with:
 
-- phone brand and model, Android version, and whether it has Google services
-- the app version (shown under the app name)
-- what you tried (create or import a key, encrypt/decrypt text, attachment, QR scan, fingerprint/PIN entry, contacts backup, exchange with the desktop app…) and whether it worked
-- anything that looked wrong: cut-off text, crashes, buttons that do nothing
+- phone model and Android version
+- app version
+- what you tried, for example text, file, sharing from a chat, fingerprint, exchange with the desktop
+- what worked and what did not
 
-Even a short "everything worked on my phone" report is valuable.
+A short "everything works" is useful too.
 
-## Before you start
+## Report a problem
 
-- For a **security vulnerability**, do not open a public issue: see [`SECURITY.md`](SECURITY.md) for private reporting.
-- For anything else, open an [issue](https://github.com/marianopeluso/FSS-Mobile/issues) first, especially before significant work, so we can agree on the approach before you invest time in a pull request.
+Describe the steps, what you expected and what happened. **Never include real passwords, private messages or personal files.** Use invented content to reproduce the problem.
 
-## Reporting a bug
+## Source code
 
-Please include your phone model, Android version and app version, exact steps to reproduce, and what you expected compared with what happened. **Never share a password, a private key, an exported key file, or real encrypted messages** in an issue.
+The app is written in Java and has no other dependencies.
 
-## Proposing a feature
+| Path | Content |
+|---|---|
+| `source/src/.../FssCrypto.java` | Encryption engine, password mode of the FSS3 format |
+| `source/src/.../Eco.java` | Reading of QRVaultLink and SonarLink texts |
+| `source/src/.../MainActivity.java` | Interface |
+| `source/src/.../Qr.java` | Donation QR code |
+| `source/res` | Icon, colours, backup rules, licenses |
+| `source/third_party/bouncycastle-b6f84e2.zip` | Source files of Bouncy Castle needed for Argon2id and HKDF, opened by the build script |
+| `source/third_party/zxing-core-3.5.3.zip` | Source files of ZXing needed for the QR code, opened by the build script |
+| `source/build.sh` | Build script |
 
-Describe the use case, not just the mechanism: what problem it solves and for whom. The app is deliberately small and simple (one key pair, one recipient per message, no network access), so features that add significant complexity, permissions or dependencies will be discussed carefully.
+The files inside the two archives in `third_party` are unmodified copies of the official sources. Those of Bouncy Castle come from commit [`b6f84e2`](https://github.com/bcgit/bc-java/tree/b6f84e2d1e39666f0c9927b9ed7c6ffa3353a4cb) of [bcgit/bc-java](https://github.com/bcgit/bc-java).
 
-## Development
+Build instructions are in [README.md](README.md#build-from-source).
 
-The app is plain Java with no external dependencies besides the bundled ZXing QR sources, and it is built without Gradle: see [Building from Source](README.md#building-from-source) and [`source/build.sh`](source/build.sh).
+## Rules for changes
 
-```
-source/
-  AndroidManifest.xml
-  build.sh
-  res/                                      resources (icon, licenses, backup rules)
-  src/org/filesecuresuite/mobilelite/       app code
-  third_party/zxing-core-3.5.3/             ZXing QR code sources used by the app (Apache 2.0)
-```
-
-The internal package name stays `org.filesecuresuite.mobilelite` (the app was called "FSS Mobile Lite" during development). Changing it would make Android treat the app as a different app.
-
-## Code guidelines
-
-- **Keep `FssCrypto.java` UI-free.** It is the security-critical part, kept small and auditable on its own.
-- **Never weaken a security default silently.** Any change to cryptographic parameters (KDF iterations, key sizes, algorithms, size limits) must be called out explicitly in the pull request and in `CHANGELOG.md`.
-- **Stay compatible with File Secure Suite desktop.** The FSS2 container format is shared and must not change in place. Any change must keep phone↔desktop round trips working in both directions.
-- **No new permissions** without a discussion first, and never the Internet permission.
-- Test on a real device or emulator running Android 8.0 (API 26) as well as a recent version, at least: key creation, encrypt/decrypt round trip, attachment, QR scan, lock and unlock.
-
-## Versioning
-
-The project follows [Semantic Versioning](https://semver.org/). While the version is below 1.0, the app is considered preliminary. Every release increases the internal `versionCode` in `build.sh`, so Android accepts it as an update.
-
-## Pull requests
-
-1. Fork the repository and create a branch from `main`.
-2. Keep each pull request focused on one change.
-3. Describe *what* changed and *why*, and call out any security-relevant implication explicitly.
-4. Update `CHANGELOG.md`, and `SECURITY.md` if the change touches the security model.
-
-Official releases are signed only by the maintainer with the project's release key. Builds from pull requests are never published as official APKs.
+- Do not change the FSS3 format. The app must stay compatible with File Secure Suite 3.
+- Keep encryption in `FssCrypto.java`, separate from the interface.
+- Do not add permissions, network access or new libraries without discussing it first.
+- Do not write messages, files or passwords to the phone or to the system log.
+- Test encryption and decryption in both directions with the desktop program.
+- Describe each visible change in [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 
-By contributing, you agree that your contribution is licensed under the project's [MIT License](LICENSE).
+By contributing you agree that your contribution is released under the [MIT License](LICENSE).

@@ -1,185 +1,175 @@
-# FSS Mobile
+# FSS3 Mobile
 
-**FSS Mobile** is a free, open-source Android companion to [File Secure Suite](https://github.com/marianopeluso/FileSecureSuite), the desktop encryption app. It keeps one RSA-4096 key pair on your phone and encrypts short texts to paste into any chat, e-mail or web page, with an optional attached file. It also keeps a small address book of your contacts' public keys, which you can exchange as QR codes. It uses the same **FSS2** format as the desktop app, so what you encrypt on the phone opens on the desktop and vice versa.
+**FSS3 Mobile** is a free and open source Android app that encrypts messages and files with a password. It is the companion of [File Secure Suite 3](https://github.com/marianopeluso/FileSecureSuite) for the desktop and uses the same **FSS3** format. What you encrypt on the phone opens on the computer, and the other way round.
 
-No account, no server, no Internet permission, no telemetry.
-
-> Secret is what you hide. Private is what you choose to reveal. Privacy is the power to selectively reveal oneself to the world. You don't need something to hide to need privacy.
->
-> — Inspired by Eric Hughes, *A Cypherpunk's Manifesto*, 1993
+There are no accounts, no servers, no telemetry and no Internet permission.
 
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Android](https://img.shields.io/badge/Android-8.0%2B-green.svg)
 ![Status](https://img.shields.io/badge/status-preliminary%20(0.x)-orange.svg)
 
-> **⚠ Preliminary release (0.x).** FSS Mobile works and is fully compatible with File Secure Suite 2.0.x, but it has been tested on only a few phones so far (including one without Google services), and it has **not had an independent security review**. The version number stays below 1.0 until it has been tried on many more devices. If you install it, please [report your phone model and how it went](https://github.com/marianopeluso/FSS-Mobile/issues/new/choose): that is the most useful contribution right now.
+> Secret is what you hide. Private is what you choose to reveal. Privacy is the power to selectively reveal oneself to the world. You don't need something to hide to need privacy.
+>
+> Inspired by Eric Hughes, *A Cypherpunk's Manifesto*, 1993
 
-## Why FSS Mobile
+## Before you use it
 
-Most of our private conversations happen on the phone, inside apps we don't control. FSS Mobile adds a layer that belongs to you. You encrypt a message for one contact, paste the result into the chat or e-mail app you already use, and only that contact's private key can open it. The carrier app sees only an unreadable block of text.
+- **This is a preliminary release.** It has been tested on few phones. If you install it, please [tell us your phone model and how it went](https://github.com/marianopeluso/FSS3-Mobile/issues).
+- **It has not had a formal independent security audit.** See [SECURITY.md](SECURITY.md#review-status).
+- **There is no password recovery.** If you lose the password, nobody can recover the data.
 
-Like the desktop app, it is anonymous by design: a key identifies only itself, never a verified real-world identity. It has no signing or identity features of any kind: it only encrypts and decrypts.
+## Main features
 
-## Key Features
+- **Encrypt** a message, a file up to 25 MB, or both together. A message alone becomes a block of text to copy into any chat or email. With a file you save one `.fss3` file to send.
+- **Decrypt** a block of text or a `.fss3` file. You can paste it, or send it to the app from a chat with *Share* or *Open with*.
+- **Password only.** Use your own password of 12 to 128 characters or let the app generate one. There are no keys and no contacts to manage.
+- **Nothing is saved.** Messages, files and passwords are never stored by the app. Files are saved only when you choose to, in a folder you pick.
+- **App lock** with fingerprint, face or PIN. The app locks after 2, 3 or 5 minutes without use, and locking clears everything in it.
+- **Screenshots blocked.** The recent apps screen shows no preview.
+- **Clipboard cleared.** Decrypted text that you copy is removed from the clipboard after 15 seconds.
+- **No Google services needed.**
 
-- **One key pair on the phone**: RSA-4096, generated on the phone or imported from a desktop or OpenSSL `.pem` file (keys under 4096 bits are rejected). It stays on the phone until you delete it.
-- **Encrypt** for a contact, or "for myself":
-  - **text only**: Base64 text with **Copy** and **Share** buttons;
-  - **text + one file** (up to 25 MB): a single `.rsa` file with a neutral name, to send as a document. The desktop opens it with *File → Decrypt*.
-- **Decrypt** a pasted text, a text shared to the app from WhatsApp, Telegram or e-mail, or a `.rsa` file opened with "Open with". Decrypted text is shown on screen and never saved. A received attachment is saved only when you choose to, in a folder you pick.
-- **Contacts**: a small address book of public keys, added with the built-in live QR scanner, from a QR image (photo, screenshot, or received in a chat), by pasting the key, or from a `.pem` file. When you add a key, the app shows its fingerprint so you can compare it. Contacts can be backed up to a separate password-protected file that the desktop can also open.
-- **My key**: fingerprint, QR code (same content as the desktop QR), export of the public key, encrypted export of the private key (opens in File Secure Suite and OpenSSL), and password change (same key, same fingerprint).
-- **Two-step access**: you open the app with your phone's fingerprint, face or PIN, and you load the private key separately with your FSS password before encrypting or decrypting. The key unloads when the app locks.
-- **Self-clearing clipboard** (15 seconds) after copying decrypted text, **screenshots blocked**, app data **excluded from all backups**.
-- Works on phones **without Google services**.
+## Which app do I need?
 
-## Download and Install
+| | FSS3 Mobile | [FSS Mobile](https://github.com/marianopeluso/FSS-Mobile) |
+|---|---|---|
+| Works with | File Secure Suite 3 | File Secure Suite 2 |
+| Format | FSS3 | FSS2 |
+| Encrypts with | a password | RSA keys |
 
-1. Download `FSS_Mobile_0.5.3.apk` from the [Releases](https://github.com/marianopeluso/FSS-Mobile/releases) page.
-2. *(Recommended)* Verify it: see [Verifying the download](#verifying-the-download).
-3. Open the APK on your phone. Android will ask you to allow installing apps from that source (your browser or file manager): allow it for this install.
+They are two separate apps. You can install both, and one does not replace the other.
 
-Requirements: Android 8.0 or later.
+## Install
 
-**If the installation does not start from the browser**, save the APK first (it goes to the *Downloads* folder), then open it from your phone's file manager app (*Files*, *File Manager*…) and allow that app to install unknown apps when asked.
+Android 8.0 or later is required.
 
-**Android may warn you before installing.** Google Play Protect (or your phone maker's security check) warns about apps that do not come from the Play Store and whose developer it does not know yet. This is expected for a new app distributed on GitHub. You can let it scan the app and then continue the installation. **Don't turn off Play Protect to install FSS Mobile. If you want to be sure the APK is the official one, verify it as described below.**
+1. Download `FSS3_Mobile_0.5.4.apk` from the [Releases](https://github.com/marianopeluso/FSS3-Mobile/releases) page.
+2. Verify the download as described below.
+3. Open the APK on the phone. Android asks you to allow the installation from your browser or file manager.
 
-**Updates** install over the previous version and keep your key, contacts and settings, as long as they are signed with the same release key (see below). You can also track new releases automatically with an app such as [Obtainium](https://github.com/ImranR98/Obtainium), pointing it at this repository.
+Google Play Protect may show a warning because the app does not come from the Play Store. This is expected for an app distributed on GitHub. You do not need to turn off Play Protect.
 
-> **Never uninstall to update.** Uninstalling the app, or clearing its data, permanently deletes your private key and your contacts. They are deliberately excluded from phone backups. Before uninstalling for any reason, use **My key → Export private key** and **Contacts → Back up contacts**.
+New versions install over the previous one.
 
-### Verifying the download
+### Verify the download
 
-Each release contains three files:
+Each release contains three files.
 
-- `FSS_Mobile_0.5.3.apk`: the app;
-- `FSS_Mobile_0.5.3.apk.sha256`: its SHA-256 checksum;
-- `FSS_Mobile_0.5.3.apk.sha256.asc`: a detached GPG signature of the checksum file.
+| File | Content |
+|---|---|
+| `FSS3_Mobile_0.5.4.apk` | The app |
+| `FSS3_Mobile_0.5.4.apk.sha256` | The SHA-256 checksum of the app |
+| `FSS3_Mobile_0.5.4.apk.sha256.asc` | The GPG signature of the checksum |
 
-**1. Checksum and GPG signature.** The release is signed with the same GPG key as File Secure Suite desktop. The public key is in this repository as [`fssmobile.asc`](fssmobile.asc). Use *that* copy, not one from an unknown source. Its fingerprint is:
+The GPG key is [`filesecuresuite.asc`](filesecuresuite.asc), the same key used for File Secure Suite. Its fingerprint is:
 
 ```
 0FD9 7EB8 55F7 C5BB 1048 D424 F204 94B9 FAB5 3C10
 ```
 
-```bash
-# Linux / macOS
-sha256sum -c FSS_Mobile_0.5.3.apk.sha256          # must print "OK"
-gpg --import fssmobile.asc
-gpg --fingerprint mariano@peluso.me               # must show the fingerprint above
-gpg --verify FSS_Mobile_0.5.3.apk.sha256.asc FSS_Mobile_0.5.3.apk.sha256
-```
+On Windows, in PowerShell:
 
 ```powershell
-# Windows (PowerShell)
-# 1. The two hashes must be identical
-(Get-FileHash FSS_Mobile_0.5.3.apk -Algorithm SHA256).Hash
-Get-Content FSS_Mobile_0.5.3.apk.sha256
+# 1. The two values must be identical
+(Get-FileHash FSS3_Mobile_0.5.4.apk -Algorithm SHA256).Hash
+Get-Content FSS3_Mobile_0.5.4.apk.sha256
 
-# 2. Check the GPG signature (requires Gpg4win: https://gpg4win.org)
-gpg --import fssmobile.asc
-gpg --fingerprint mariano@peluso.me               # must show the fingerprint above
-gpg --verify FSS_Mobile_0.5.3.apk.sha256.asc FSS_Mobile_0.5.3.apk.sha256
+# 2. The signature must be good and the fingerprint must match (requires GnuPG)
+gpg --import filesecuresuite.asc
+gpg --fingerprint mariano@peluso.me
+gpg --verify FSS3_Mobile_0.5.4.apk.sha256.asc FSS3_Mobile_0.5.4.apk.sha256
 ```
 
-GnuPG prints "Good signature from Mariano Peluso" and, unless you have certified the key yourself, a warning that the key is not trusted. That warning is expected: what matters is that the fingerprint matches.
+On Linux and macOS:
 
-**2. APK signing certificate.** Android itself checks the APK signature at every install and update. All official releases are signed with the same certificate (`CN=FSS Mobile`), whose SHA-256 fingerprint is:
+```bash
+shasum -a 256 -c FSS3_Mobile_0.5.4.apk.sha256
+gpg --import filesecuresuite.asc
+gpg --fingerprint mariano@peluso.me
+gpg --verify FSS3_Mobile_0.5.4.apk.sha256.asc FSS3_Mobile_0.5.4.apk.sha256
+```
+
+GnuPG reports a good signature and may add that the key is not certified. This is expected. What matters is that the fingerprint matches.
+
+Every official APK is also signed with the same Android certificate, already used for FSS Mobile. You can check it with `apksigner verify --print-certs`. Its SHA-256 fingerprint is:
 
 ```
 05:F3:80:A3:CC:34:0C:EA:32:53:2E:9B:9D:0C:B0:75:8B:A3:9F:0C:0D:0B:4F:BA:17:01:B1:D6:E3:86:87:7F
 ```
 
-You can check it with `apksigner verify --print-certs FSS_Mobile_0.5.3.apk` (Android SDK build-tools), or with an app inspector on the phone. Obtainium can also pin it. An APK with a different certificate is not an official release.
+## Quick start
 
-## Working with File Secure Suite (desktop)
+**Encrypt**
 
-FSS Mobile uses the desktop's FSS2 container format unchanged. The byte-level specification is in the desktop repository: [`FORMAT_SPECIFICATIONS.md`](https://github.com/marianopeluso/FileSecureSuite/blob/main/FORMAT_SPECIFICATIONS.md).
+1. Open **Encrypt** and write a message, attach a file, or do both.
+2. Enter a password or press **Generate**. Write the password down, because the app does not store it.
+3. Press **Encrypt**.
+4. For a message alone, press **Copy** or **Share**. With a file, choose where to save the `.fss3` file and send it as a document.
+5. Give the password to the recipient through a different and secure channel.
 
-| From the phone | On the desktop (File Secure Suite 2.0.x) |
-|---|---|
-| Encrypted text (Base64) | *Text* panel, RSA decrypt |
-| `.rsa` file (text + attachment) | *File → Decrypt*: gives back a ZIP with `message.txt` and the attachment |
-| Exported private key (`.pem`) | Usable as a desktop private key, same password |
-| Public key (`.pem` or QR) | Usable as a desktop public key; the QR has the same content |
-| Contacts backup (`.aes`) | *File → Decrypt* with the backup password |
+**Decrypt**
 
-It works the other way round too: texts and `.rsa` files encrypted on the desktop for your phone's public key open in FSS Mobile, and desktop `.pem` keys can be imported. Desktop 2.0.1 or later is recommended, because it protects private-key files with the same 600,000-iteration PBKDF2 as the phone.
+1. Open **Decrypt** and choose **Text** or **File**.
+2. Paste the block or load the `.fss3` file.
+3. Enter the password and press **Decrypt**.
+4. Read or copy the text, or press **Save file** for the files.
 
-## Access and Protection
+**Clear all** at the end of each page empties the page, password included.
 
-- **Opening the app**: phone fingerprint, face or PIN. A phone with no screen lock opens with the FSS password instead. This gives access to the contacts and your public key only.
-- **Loading the private key**: your FSS password, required before encrypting or decrypting. The phone PIN or fingerprint never opens the private key.
-- **Auto-lock**: when you leave the app, after a delay you choose (immediately, 1 minute by default, 3, 5 or 10 minutes), and after 2 minutes without interaction while it is open.
-- **Forgotten password**: there is no recovery. You can replace the key and keep your contacts (messages encrypted for the old key can no longer be opened), or delete everything.
+## Working with File Secure Suite 3
+
+| Content | Phone to desktop | Desktop to phone |
+|---|---|---|
+| Message encrypted with a password | Yes | Yes |
+| File encrypted with a password | Yes | Yes, up to 25 MB |
+| Message with files | Yes, with one file | Yes, up to 5 files and 25 MB in total |
+| Content encrypted with keys | Not available | No, open it on the desktop |
+| Old FSS1 and FSS2 content | Not available | No, open it on the desktop |
+
+The app also reads the text of QRVaultLink QR codes and the packets of SonarLink.
+
+The format is described byte by byte in [FORMAT_SPECIFICATIONS.md](https://github.com/marianopeluso/FileSecureSuite/blob/main/FORMAT_SPECIFICATIONS.md).
 
 ## Permissions
 
-- `USE_BIOMETRIC`: granted at install time without a prompt; used to open the app with fingerprint, face or PIN.
-- `CAMERA`: requested only the first time you open the live QR scanner. Frames are analysed in memory only: no photo is taken or stored. If you deny it, you can still add keys from a QR image or by pasting them.
-- **No Internet permission and no storage permission.** Files come and go only through the system file picker and the share menu.
+The app has one permission, `USE_BIOMETRIC`, used to open it with fingerprint, face or PIN. It has no permission for Internet, storage or camera. Files are read and written only through the Android file picker and the share menu.
 
-## Security
+## Build from source
 
-- **RSA-4096 with OAEP** (SHA-256, MGF1-SHA-256) wrapping a random **AES-256-GCM** key (hybrid encryption), in the authenticated FSS2 container
-- **Private key on the phone**: encrypted with your password (PBKDF2-HMAC-SHA256, 600,000 iterations, AES-256-GCM), then wrapped again with a key held by the Android Keystore; contacts are stored encrypted too
-- **Private key export**: standard PKCS#8 with PBES2 (PBKDF2-HMAC-SHA256, 600,000 iterations, AES-256-CBC), OpenSSL-compatible
-- **Contacts backup**: FSS2 password container with its own password (at least 12 characters), separate from the key password
-- No signing, no identity verification, no key escrow, no backdoor, no network access
-
-Full details, including what FSS Mobile does **not** protect against, are in [`SECURITY.md`](SECURITY.md).
-
-## Limitations
-
-- The app that carries the message (WhatsApp, e-mail…) still sees who writes to whom, when, and how big the message is.
-- No signature: a message does not prove who wrote it.
-- It is not an antivirus: check attachments before opening them.
-- No forward secrecy: whoever gets your private key and its password can read past messages.
-- No password recovery: a forgotten password means a lost key.
-- Uninstalling the app deletes your key and contacts: keep your own backups.
-- One recipient per message, and attachments up to 25 MB.
-
-## Building from Source
-
-The app is built without Gradle or Android Studio, with a short shell script: [`source/build.sh`](source/build.sh). You need:
-
-- JDK 17 or later
-- `android.jar` for API 34 (for example from [Sable/android-platforms](https://github.com/Sable/android-platforms))
-- `aapt2` (included in the [Apktool](https://github.com/iBotPeaches/Apktool/releases) release jar)
-- D8 (included in [jadx](https://github.com/skylot/jadx/releases) `jadx-all.jar`)
+The app is built with one script, without Gradle or Android Studio. You need JDK 21, `android.jar` for API 34 and the Android build tools (`aapt2`, `d8`, `zipalign`).
 
 ```bash
 cd source
-JDK=/path/to/jdk ANDROID_JAR=/path/to/android.jar AAPT2=/path/to/aapt2 D8_JAR=/path/to/jadx-all.jar ./build.sh
+JDK=/path/to/jdk-21 \
+ANDROID_JAR=/path/to/android-sdk/platforms/android-34/android.jar \
+BUILD_TOOLS=/path/to/android-sdk/build-tools/34.0.0 \
+./build.sh
 ```
 
-The script produces an **unsigned** APK. To install it you must sign it with a key of your own, for example with `apksigner` or [uber-apk-signer](https://github.com/patrickfav/uber-apk-signer). An APK you sign yourself has a different signature from the official releases, so Android will not install it over the official app, or the other way round.
+The result is an unsigned APK. Sign it with a key of your own before you install it. Android does not install it over the official app, because the signature is different.
 
-`source/third_party/` contains only the [ZXing](https://github.com/zxing/zxing) 3.5.3 files the app actually uses (QR code reading and writing), unmodified from the upstream release, with their Apache 2.0 license.
+All the code in the app is in this repository, including the two libraries it uses. See [CONTRIBUTING.md](CONTRIBUTING.md#source-code).
 
-## A Note on Responsible Use
+## Documents
 
-FSS Mobile is a neutral tool, like a lock or a pen: it can be used well or poorly, and that choice belongs entirely to the person using it. It exists to protect privacy, not to enable harm. Please use it responsibly and lawfully, and extend that same respect to others' privacy. As open-source software, it is provided as-is, without warranty, and its author accepts no liability for how others choose to use it.
+| Document | Content |
+|---|---|
+| [SECURITY.md](SECURITY.md) | What the app protects, its limits, how to report a vulnerability |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | How to report a problem, contribute and read the source code |
+| [CHANGELOG.md](CHANGELOG.md) | Changes in each release |
 
-## Contributing
+## Responsible use
 
-Device reports, bug reports and suggestions are welcome: see [`CONTRIBUTING.md`](CONTRIBUTING.md). For security vulnerabilities, see [`SECURITY.md`](SECURITY.md).
+FSS3 Mobile protects private conversations and personal data. Use it responsibly, within the law and with respect for the privacy of others. The software is provided as is, without warranty. The author is not liable for how it is used.
 
-## License
+## Support the project
 
-FSS Mobile is released under the [MIT License](LICENSE). It includes ZXing (QR code library), licensed under the [Apache License 2.0](source/third_party/zxing-core-3.5.3/LICENSE).
-
-## Support the Project
-
-If FSS Mobile is useful to you, you can support its development with a Lightning Network donation:
+You can support the development with a Lightning Network donation.
 
 ```
 lnurl1dp68gurn8ghj7ampd3kx2ar0veekzar0wd5xjtnrdakj7tnhv4kxctttdehhwm30d3h82unvwqhk6ctjd9skummcxu6qs3rtcq
 ```
 
-Issues and ideas: [GitHub Issues](https://github.com/marianopeluso/FSS-Mobile/issues)
+## License
 
-## Release History
-
-See [`CHANGELOG.md`](CHANGELOG.md).
+[MIT License](LICENSE). The app also contains [Bouncy Castle](https://www.bouncycastle.org) (MIT License) for Argon2id and HKDF, and [ZXing](https://github.com/zxing/zxing) 3.5.3 ([Apache License 2.0](source/res/raw/license_zxing_apache2.txt)) for the donation QR code.
